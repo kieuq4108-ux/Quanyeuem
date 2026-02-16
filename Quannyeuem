@@ -1,0 +1,31 @@
+local Box = workspace:WaitForChild("Box")
+
+local HitBox = Instance.new("Part") -- dấu hiệu hitbox để hiển thị hitbox trong chế độ xem 3D, hitbox chỉ là hai vị trí mà không có các phần khi được triển khai
+HitBox.Anchored = true
+HitBox.Name = "HitBox"
+HitBox.BrickColor = BrickColor.new("Bright red")
+HitBox.Size = Vector3.new(.2, 1, .2)
+
+function GenHitBox()
+	
+	local Size = Box.Size
+	local BoxCFrame = Box.CFrame
+	local BoxPos = Box.Position
+	
+	local SizeX = Size.X
+	local SizeY = Size.Y
+	local SizeZ = Size.Z
+	
+	local LookVector = BoxCFrame.LookVector
+	local RightVector = BoxCFrame.RightVector 
+	local Hit = HitBox:Clone() -- dấu hiệu hitbox đầu tiên
+	Hit.Position = BoxPos + ((RightVector * -1) * (SizeX * 2)) + (LookVector * (SizeZ / 2))
+	Hit.Parent = workspace
+	
+	local Hit2 = HitBox:Clone() -- dấu hiệu hitbox thứ hai
+	Hit2.Position = BoxPos + (RightVector * (SizeX * 2)) + (LookVector * (SizeZ * 3))
+	Hit2.Parent = workspace
+	
+end
+
+GenHitBox() 
